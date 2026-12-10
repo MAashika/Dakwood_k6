@@ -1,0 +1,30 @@
+[32m     ✓ Login Passed[0m
+[32m     ✓ OTP Verification Passed[0m
+[32m     ✓ Products are Received[0m
+[32m     ✓ Product was added to the Cart[0m
+[32m     ✓ Address Created[0m
+[32m     ✓ Order was placed[0m
+
+     checks[2m.........................:[0m [36m100.00%[0m [36;2m✓ 15870[0m     [36;2m✗ 0[0m    
+     data_received[2m..................:[0m [36m38 MB[0m   [36;2m104 kB/s[0m
+     data_sent[2m......................:[0m [36m7.1 MB[0m  [36;2m20 kB/s[0m
+     http_req_blocked[2m...............:[0m avg=[36m1.21ms[0m   min=[36m0s[0m       med=[36m0s[0m       max=[36m213.23ms[0m p(90)=[36m0s[0m       p(95)=[36m0s[0m      
+     http_req_connecting[2m............:[0m avg=[36m510.83µs[0m min=[36m0s[0m       med=[36m0s[0m       max=[36m108.91ms[0m p(90)=[36m0s[0m       p(95)=[36m0s[0m      
+     http_req_duration[2m..............:[0m avg=[36m526.72ms[0m min=[36m35.77ms[0m  med=[36m248.74ms[0m max=[36m4.01s[0m    p(90)=[36m1.25s[0m    p(95)=[36m1.76s[0m   
+       { expected_response:true }[2m...:[0m avg=[36m526.72ms[0m min=[36m35.77ms[0m  med=[36m248.74ms[0m max=[36m4.01s[0m    p(90)=[36m1.25s[0m    p(95)=[36m1.76s[0m   
+     [32m✓[0m { name:Address }[2m.............:[0m avg=[36m158.04ms[0m min=[36m39.32ms[0m  med=[36m141.16ms[0m max=[36m2.3s[0m     p(90)=[36m267.92ms[0m p(95)=[36m305.73ms[0m
+     [32m✓[0m { name:Cart }[2m................:[0m avg=[36m196.27ms[0m min=[36m35.77ms[0m  med=[36m148.71ms[0m max=[36m2.4s[0m     p(90)=[36m393.12ms[0m p(95)=[36m458.84ms[0m
+     [32m✓[0m { name:Checkout }[2m............:[0m avg=[36m1.44s[0m    min=[36m775.41ms[0m med=[36m1.34s[0m    max=[36m3.42s[0m    p(90)=[36m2.23s[0m    p(95)=[36m2.4s[0m    
+     [32m✓[0m { name:Verification }[2m........:[0m avg=[36m179.11ms[0m min=[36m43.68ms[0m  med=[36m137.87ms[0m max=[36m1.13s[0m    p(90)=[36m352.29ms[0m p(95)=[36m404.91ms[0m
+     [31m✗[0m { name:login }[2m...............:[0m avg=[36m979.89ms[0m min=[36m721.65ms[0m med=[36m951.2ms[0m  max=[36m4.01s[0m    p(90)=[36m1.15s[0m    p(95)=[36m1.26s[0m   
+     [32m✓[0m { name:products }[2m............:[0m avg=[36m197.66ms[0m min=[36m49.96ms[0m  med=[36m196.8ms[0m  max=[36m1.8s[0m     p(90)=[36m331.13ms[0m p(95)=[36m360.94ms[0m
+   [32m✓[0m http_req_failed[2m................:[0m [36m0.00%[0m   [36;2m✓ 0[0m         [36;2m✗ 15870[0m
+     http_req_receiving[2m.............:[0m avg=[36m1.86ms[0m   min=[36m0s[0m       med=[36m624.95µs[0m max=[36m31.79ms[0m  p(90)=[36m6.35ms[0m   p(95)=[36m8.57ms[0m  
+     http_req_sending[2m...............:[0m avg=[36m55.59µs[0m  min=[36m0s[0m       med=[36m0s[0m       max=[36m5.45ms[0m   p(90)=[36m0s[0m       p(95)=[36m574.5µs[0m 
+     http_req_tls_handshaking[2m.......:[0m avg=[36m688.29µs[0m min=[36m0s[0m       med=[36m0s[0m       max=[36m131.58ms[0m p(90)=[36m0s[0m       p(95)=[36m0s[0m      
+     http_req_waiting[2m...............:[0m avg=[36m524.79ms[0m min=[36m33.97ms[0m  med=[36m247.58ms[0m max=[36m4.01s[0m    p(90)=[36m1.25s[0m    p(95)=[36m1.76s[0m   
+     http_reqs[2m......................:[0m [36m15870[0m   [36;2m43.990806/s[0m
+     iteration_duration[2m.............:[0m avg=[36m3.17s[0m    min=[36m1.74s[0m    med=[36m2.98s[0m    max=[36m6.99s[0m    p(90)=[36m4.74s[0m    p(95)=[36m5.04s[0m   
+     iterations[2m.....................:[0m [36m2645[0m    [36;2m7.331801/s[0m
+     vus[2m............................:[0m [36m1[0m       [36;2mmin=1[0m       [36;2mmax=50[0m 
+     vus_max[2m........................:[0m [36m50[0m      [36;2mmin=50[0m      [36;2mmax=50[0m 
