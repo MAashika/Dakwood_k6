@@ -3,26 +3,27 @@ import {check} from 'k6';
 import {cart} from './Cart.js';
 import{Verification} from './OTPVerify.js';
 import{Add} from './address.js';
+
 export { handleSummary } from './report.js';
 import {config} from "./Environment/Config.js"
 import { thresholds } from './Environment/threshold.js';
 export const options = {
        
-            // stages: [
-        // { duration: '1m', target: 10 },
-        // { duration: '1m', target: 25 },
-        // { duration: '1m', target: 50 },
-        // { duration: '1m', target: 75 },
-        // { duration: '1m', target: 100 },
-        // { duration: '1m', target: 0 }
-        // ],
-        stages: [
-        { duration: '1m', target: 10 },
-        { duration: '2m', target: 25 },
-        { duration: '2m', target: 50 },
-        { duration: '1m', target: 0 },
-    ],
-    
+    //             stages: [
+    //     { duration: '30s', target: 10 },
+    //     { duration: '30s', target: 50 },
+    //     { duration: '30s', target: 100 },
+    //     { duration: '30s', target: 0 }
+    // ],
+
+    //     stages: [
+    //     { duration: '1m', target: 10 },
+    //     { duration: '2m', target: 25 },
+    //     { duration: '2m', target: 50 },
+    //     { duration: '1m', target: 0 },
+    // ],
+       vus:10,
+       iteration:10,
 
        thresholds
 };
@@ -31,6 +32,7 @@ export default function (){
     const auth=Verification();
     const token=auth.token;
     
+
     const CARTID=cart(token);
     const ADD=Add(token);
     const payload=JSON.stringify({

@@ -1,0 +1,35 @@
+
+name: Ecommerce k6 Performance Test
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  k6-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Execute Ecommerce Test
+        run: k6 run CartOrder.js
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+
+      - name: Upload HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ecommerce-k6-Report
+          path: Ecommerce_Load_Test_Report.html
+          if-no-files-found: warn
