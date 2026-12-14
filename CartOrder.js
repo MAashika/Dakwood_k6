@@ -23,7 +23,7 @@ export const options = {
     //     { duration: '1m', target: 0 },
     // ],
        vus:1,
-       iteration:1,
+       iterations:1,
 
        thresholds
 };
