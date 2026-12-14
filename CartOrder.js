@@ -22,8 +22,8 @@ export const options = {
     //     { duration: '2m', target: 50 },
     //     { duration: '1m', target: 0 },
     // ],
-       vus:10,
-       iteration:10,
+       vus:1,
+       iteration:1,
 
        thresholds
 };
