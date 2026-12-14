@@ -26,6 +26,16 @@ jobs:
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
 
+      - name: Check Generated Report
+        if: always()
+        run: |
+          echo "Current directory:"
+          pwd
+          echo "Files available:"
+          ls -la
+          echo "HTML reports found:"
+          find . -name "*.html"
+
       - name: Upload HTML Report
         if: always()
         uses: actions/upload-artifact@v4
