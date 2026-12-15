@@ -5,14 +5,11 @@ on:
   push:
     branches: [main]
 
-  pull_request:
-    branches: [main]
-
   workflow_dispatch:
 
 jobs:
   k6-test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, windows, x64]
 
     steps:
       - name: Checkout Code
@@ -22,19 +19,24 @@ jobs:
         uses: grafana/setup-k6-action@v1
 
       - name: Execute Ecommerce Test
-        run: k6 run CartOrder.js
+        run: |
+          k6 run --out "influxdb=$env:INFLUXDB_URL/k6" CartOrder.js
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
+          INFLUXDB_URL: ${{ secrets.INFLUXDB_URL }}
 
       - name: Check Generated Report
         if: always()
+        shell: powershell
         run: |
-          echo "Current directory:"
-          pwd
-          echo "Files available:"
-          ls -la
-          echo "HTML reports found:"
-          find . -name "*.html"
+          Write-Host "Current directory:"
+          Get-Location
+
+          Write-Host "Files available:"
+          Get-ChildItem
+
+          Write-Host "HTML reports found:"
+          Get-ChildItem -Path . -Filter *.html -Recurse
 
       - name: Upload HTML Report
         if: always()
