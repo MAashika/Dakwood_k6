@@ -9,7 +9,8 @@ on:
 
 jobs:
   k6-test:
-    runs-on: [self-hosted, windows, x64]
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Code
@@ -18,12 +19,28 @@ jobs:
       - name: Install k6
         uses: grafana/setup-k6-action@v1
 
-      - name: Execute Ecommerce Test
+      - name: Check k6 Version
+        run: k6 version
+
+      - name: Check InfluxDB Connection
+        shell: powershell
         run: |
-          k6 run --out "influxdb=$env:INFLUXDB_URL/k6" CartOrder.js
+          Invoke-WebRequest "$env:INFLUXDB_URL/ping"
+
+      - name: Execute Ecommerce Test
+        shell: powershell
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
           INFLUXDB_URL: ${{ secrets.INFLUXDB_URL }}
+        run: |
+          New-Item -ItemType Directory -Force -Path reports
+
+          $influxUrl = $env:INFLUXDB_URL.TrimEnd('/')
+
+          k6 run `
+            --out "influxdb=$influxUrl/k6" `
+            --out "json=reports/k6-results.json" `
+            CartOrder.js
 
       - name: Check Generated Report
         if: always()
@@ -32,16 +49,18 @@ jobs:
           Write-Host "Current directory:"
           Get-Location
 
-          Write-Host "Files available:"
-          Get-ChildItem
-
           Write-Host "HTML reports found:"
           Get-ChildItem -Path . -Filter *.html -Recurse
 
-      - name: Upload HTML Report
+          Write-Host "JSON reports found:"
+          Get-ChildItem -Path reports -ErrorAction SilentlyContinue
+
+      - name: Upload HTML and JSON Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Ecommerce-k6-Report
-          path: Ecommerce_Load_Test_Report.html
+          path: |
+            Ecommerce_Load_Test_Report.html
+            reports/k6-results.json
           if-no-files-found: warn
