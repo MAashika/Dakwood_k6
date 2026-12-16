@@ -1,5 +1,4 @@
 
-
 name: Ecommerce k6 Performance Test
 
 on:
@@ -10,7 +9,7 @@ on:
 
 jobs:
   k6-test:
-    runs-on: [self-hosted, Windows, X64]
+    runs-on: windows-latest
     timeout-minutes: 30
 
     steps:
@@ -24,52 +23,14 @@ jobs:
         shell: powershell
         run: k6 version
 
-     
-      - name: Check InfluxDB Connection
-        shell: powershell
-        env:
-          INFLUXDB_URL: ${{ secrets.INFLUXDB_URL }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:INFLUXDB_URL)) {
-              Write-Error "INFLUXDB_URL secret is missing"
-              exit 1
-          }
-
-          $influxUrl = $env:INFLUXDB_URL.Trim().TrimEnd('/')
-
-          $uri = $null
-
-          if (-not [System.Uri]::TryCreate(
-              $influxUrl,
-              [System.UriKind]::Absolute,
-              [ref]$uri
-          )) {
-              Write-Error "INFLUXDB_URL is not a valid URL"
-              exit 1
-          }
-
-          Write-Host "Checking InfluxDB connection..."
-
-          curl.exe -i --max-time 10 "$($uri.AbsoluteUri.TrimEnd('/'))/ping"
-
-          if ($LASTEXITCODE -ne 0) {
-              Write-Error "Cannot connect to InfluxDB"
-              exit 1
-          }
-
-
       - name: Execute Ecommerce Test
         shell: powershell
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
-          INFLUXDB_URL: ${{ secrets.INFLUXDB_URL }}
         run: |
           New-Item -ItemType Directory -Force -Path reports
 
-          $influxUrl = $env:INFLUXDB_URL.TrimEnd('/')
-
           k6 run `
-            --out "influxdb=$influxUrl/k6" `
             --out "json=reports/k6-results.json" `
             CartOrder.js
 
