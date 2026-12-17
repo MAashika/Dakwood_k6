@@ -42,16 +42,39 @@ Open Grafana in your browser:
 
 http://localhost:3000
 
- login credentials:
+Default login credentials:
 
 - Username: admin
-- Password: NewPassword123
+- Password: admin
 
+On the first login, Grafana may ask you to change the password.
 
-### Step 5: View Performance Results
+### Step 5: Connect InfluxDB to Grafana
+
+1. Open Grafana.
+2. Navigate to Connections → Data sources.
+3. Select Add data source.
+4. Choose InfluxDB.
+5. Configure the following:
+
+| Setting | Value |
+|---|---|
+| Query Language | InfluxQL |
+| URL | http://influxdb:8086 |
+| Database | k6 |
+| User | Leave blank |
+| Password | Leave blank |
+
+6. Click Save & Test.
+
+The InfluxDB connection should be successful.
+
+### Step 6: View Performance Results
 
 1. Navigate to Dashboards in Grafana.
-2. View the performance metrics.
+2. Create or import a k6 performance dashboard configured for InfluxQL.
+3. Select the InfluxDB data source.
+4. View the performance metrics.
 
 The dashboard can display:
 
@@ -62,14 +85,14 @@ The dashboard can display:
 - HTTP request failures
 - Checks passed and failed
 
-### Step 8: Access Services
+### Step 7: Access Services
 
 | Service | URL |
 |---|---|
 | Grafana | http://localhost:3000 |
 | InfluxDB | http://localhost:8086 |
 
-### Step 9: Stop Docker Containers
+### Step 8: Stop Docker Containers
 
 After testing, execute:
 
