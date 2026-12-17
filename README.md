@@ -31,7 +31,7 @@ This starts the InfluxDB and Grafana containers.
 Run:
 
 ```bash
-docker compose run --rm k6
+docker compose run --rm k6 run --out influxdb=http://influxdb:8086/k6 /scripts/CartOrder.js
 ```
 
 k6 executes the `CartOrder.js` script and automatically sends performance metrics to InfluxDB.
@@ -51,9 +51,7 @@ http://localhost:3000
 ### Step 5: View Performance Results
 
 1. Navigate to Dashboards in Grafana.
-2. Create or import a k6 performance dashboard configured for InfluxQL.
-3. Select the InfluxDB data source.
-4. View the performance metrics.
+2. View the performance metrics.
 
 The dashboard can display:
 
